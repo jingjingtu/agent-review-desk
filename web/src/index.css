@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "tw-shimmer";
+
+/* 只有浅色：组件库里的 dark: 样式永远不生效（不写这一行，Tailwind 会按系统深色模式套用它们） */
+@custom-variant dark (&:where(.no-dark-mode, .no-dark-mode *));
+
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    /* 和桌面版一样用系统字体：苹果上是苹方 / San Francisco，Windows 上是微软雅黑 */
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, "PingFang SC", monospace;
+    --color-ok: var(--ok);
+    --color-ok-soft: var(--ok-soft);
+    --color-warn: var(--warn);
+    --color-warn-soft: var(--warn-soft);
+    --color-ask: var(--ask);
+    --color-ask-soft: var(--ask-soft);
+    --color-link: var(--link);
+    --color-bad: var(--bad);
+    --color-bad-soft: var(--bad-soft);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-quaternary: var(--text-quaternary);
+    --color-border-strong: var(--border-strong);
+    --color-layout: var(--layout);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    /* 圆角和桌面版（Lobe UI）一致：XS 4、SM 6、默认 8、LG 12 */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
+    --radius-3xl: 18px;
+    --radius-4xl: 24px;
+  @keyframes collapsible-down {
+  from {
+    height: 0;
+        }
+  to {
+    height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+        }
+    }
+  @keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+        }
+  to {
+    height: 0;
+        }
+    }
+}
+
+/* 颜色和桌面版（Lobe UI 浅色主题）一一对应，只有浅色，不跟随系统的深色模式。
+   layout = 窗口底色（左栏），background / card = 右边内容卡片；muted-foreground = TextTertiary。 */
+:root {
+    --layout: #f8f8f8;
+    --background: #ffffff;
+    --foreground: #1f1f1f;
+    --card: #ffffff;
+    --card-foreground: #1f1f1f;
+    --popover: #ffffff;
+    --popover-foreground: #1f1f1f;
+    --primary: #222222;
+    --primary-foreground: #ffffff;
+    --secondary: rgba(0, 0, 0, 0.06);
+    --secondary-foreground: #1f1f1f;
+    --muted: rgba(0, 0, 0, 0.03);
+    --muted-foreground: #8a8a8a;
+    --text-secondary: #666666;
+    --text-quaternary: #b0b0b0;
+    --accent: rgba(0, 0, 0, 0.06);
+    --accent-foreground: #1f1f1f;
+    --destructive: #f35837;
+    --border: #eeeeee;
+    --border-strong: #e3e3e3;
+    --input: #e3e3e3;
+    --ring: #b0b0b0;
+    --radius: 8px;
+    --ok: #00a03f;
+    --ok-soft: rgba(85, 165, 5, 0.1);
+    --warn: #d78f00;
+    --warn-soft: rgba(255, 147, 13, 0.12);
+    --ask: #0076e3;
+    --ask-soft: rgba(30, 117, 255, 0.08);
+    --bad: #ce461e;
+    --bad-soft: rgba(255, 41, 12, 0.07);
+    --link: #0060cc;
+    --chart-1: #e3e3e3;
+    --chart-2: #8a8a8a;
+    --chart-3: #666666;
+    --chart-4: #444444;
+    --chart-5: #222222;
+    --sidebar: #f8f8f8;
+    --sidebar-foreground: #1f1f1f;
+    --sidebar-primary: #222222;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: rgba(0, 0, 0, 0.06);
+    --sidebar-accent-foreground: #1f1f1f;
+    --sidebar-border: #e3e3e3;
+    --sidebar-ring: #b0b0b0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  /* 正文 14px，和桌面版一样 */
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    }
+  body {
+    font-size: 14px;
+    color-scheme: light;
+    }
+}
+
+@custom-variant data-open (&:where([data-state="open"], [data-open]:not([data-open="false"])));
+
+@custom-variant data-closed (&:where([data-state="closed"], [data-closed]:not([data-closed="false"])));
+@layer base {
+  h1, h2, h3 { letter-spacing: -0.01em; }
+}
+
+/* 文档阅读样式（PRD 原文等） */
+.doc { line-height: 1.8; font-size: 0.9375rem; }
+.doc p, .doc li, .doc blockquote { overflow-wrap: anywhere; }
+.doc > * + * { margin-top: 0.85em; }
+/* 标题字号和桌面版的 Markdown 一样：一级 28、二级 22、三级 18 */
+.doc h1 { font-size: 1.75rem; font-weight: 600; }
+.doc h2 { font-size: 1.375rem; font-weight: 600; margin-top: 1.6em; }
+.doc h3 { font-size: 1.125rem; font-weight: 600; margin-top: 1.3em; }
+.doc ul { list-style: disc; padding-left: 1.4em; }
+.doc ol { list-style: decimal; padding-left: 1.4em; }
+.doc li + li { margin-top: 0.25em; }
+.doc code { font-family: var(--font-mono); font-size: 0.85em; background: var(--muted); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 0.9em; display: block; overflow-x: auto; }
+.doc th, .doc td { border-bottom: 1px solid var(--border); padding: 0.45em 0.6em; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.doc td:first-child, .doc th:first-child { white-space: nowrap; }
+.doc th { font-family: var(--font-mono); font-weight: 400; font-size: 0.8em; color: var(--muted-foreground); }
+.doc blockquote { border-left: 2px solid var(--border); padding-left: 1em; color: var(--muted-foreground); }
